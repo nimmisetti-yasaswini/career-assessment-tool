@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Assessment Tool - Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <h1>Career Assessment Tool - Admin</h1>
+        <div>
+            <a href="index.html">Student</a>
+            <a href="admin.html" class="active">Admin</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('assessments')">Assessments</button>
+            <button class="tab" onclick="showTab('careers')">Careers</button>
+            <button class="tab" onclick="showTab('results')">Results</button>
+        </div>
+
+        <div id="assessments-tab" class="tab-content">
+            <h2>Manage Assessments</h2>
+            <button onclick="showAssessmentForm()" class="btn-primary">+ Add Assessment</button>
+            
+            <div id="assessment-form" style="display:none;">
+                <h3 id="form-title">Add New Assessment</h3>
+                <input type="text" id="a-title" placeholder="Assessment Title" required>
+                <textarea id="a-description" placeholder="Description" required></textarea>
+                <div id="questions-list"></div>
+                <button onclick="addQuestion()" class="btn-secondary">+ Add Question</button>
+                <div>
+                    <button onclick="saveAssessment()" class="btn-primary">Save</button>
+                    <button onclick="cancelForm()" class="btn-secondary">Cancel</button>
+                </div>
+            </div>
+
+            <div id="assessments-list"></div>
+        </div>
+
+        <div id="careers-tab" class="tab-content" style="display:none;">
+            <h2>Manage Careers</h2>
+            <button onclick="showCareerForm()" class="btn-primary">+ Add Career</button>
+            
+            <div id="career-form" style="display:none;">
+                <h3 id="career-form-title">Add New Career</h3>
+                <input type="text" id="c-title" placeholder="Career Title" required>
+                <textarea id="c-description" placeholder="Description" required></textarea>
+                <input type="text" id="c-categories" placeholder="Categories (comma-separated)" required>
+                <input type="text" id="c-skills" placeholder="Skills (comma-separated)" required>
+                <input type="text" id="c-education" placeholder="Education Required" required>
+                <div>
+                    <button onclick="saveCareer()" class="btn-primary">Save</button>
+                    <button onclick="cancelCareerForm()" class="btn-secondary">Cancel</button>
+                </div>
+            </div>
+
+            <div id="careers-list"></div>
+        </div>
+
+        <div id="results-tab" class="tab-content" style="display:none;">
+            <h2>Student Results</h2>
+            <div id="results-list"></div>
+        </div>
+    </div>
+
+    <script>
+        const API = 'http://localhost:3000/api';
+        let assessments = [];
+        let careers = [];
+        let results = [];
+        let editingAssessment = null;
+        let editingCareer = null;
+        let questions = [];
+
+        async function loadData() {
+            assessments = await (await fetch(`${API}/assessments`)).json();
+            careers = await (await fetch(`${API}/admin/results`)).json();
+            displayAssessments();
+            displayCareers();
+        }
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(`${tab}-tab`).style.display = 'block';
+            event.target.classList.add('active');
+            
+            if (tab === 'results') loadResults();
+        }
+
+        async function loadResults() {
+            results = await (await fetch(`${API}/admin/results`)).json();
+            const list = document.getElementById('results-list');
+            list.innerHTML = results.map(r => `
+                <div class="card">
+                    <h4>${r.studentName}</h4>
+                    <p>Date: ${new Date(r.date).toLocaleDateString()}</p>
+                    <p>Top Categories: ${r.topCategories.join(', ')}</p>
+                    <p>Recommendations: ${r.recommendations.length}</p>
+                </div>
+            `).join('') || '<p>No results yet</p>';
+        }
+
+        function displayAssessments() {
+            const list = document.getElementById('assessments-list');
+            list.innerHTML = assessments.map(a => `
+                <div class="card">
+                    <h3>${a.title}</h3>
+                    <p>${a.description}</p>
+                    <p>${a.questions.length} questions</p>
+                    <button onclick="editAssessment('${a.id}')" class="btn-secondary">Edit</button>
+                    <button onclick="deleteAssessment('${a.id}')" class="btn-danger">Delete</button>
+                </div>
+            `).join('') || '<p>No assessments yet</p>';
+        }
+
+        function showAssessmentForm() {
+            editingAssessment = null;
+            questions = [];
+            document.getElementById('form-title').textContent = 'Add New Assessment';
+            document.getElementById('a-title').value = '';
+            document.getElementById('a-description').value = '';
+            document.getElementById('questions-list').innerHTML = '';
+            document.getElementById('assessment-form').style.display = 'block';
+        }
+
+        function addQuestion() {
+            const idx = questions.length;
+            questions.push({ text: '', category: '', options: ['', '', '', ''] });
+            const container = document.getElementById('questions-list');
+            const div = document.createElement('div');
+            div.className = 'question-form';
+            div.innerHTML = `
+                <h4>Question ${idx + 1}</h4>
+                <input type="text" id="q${idx}-text" placeholder="Question text" required>
+                <input type="text" id="q${idx}-category" placeholder="Category (e.g., Analytical, Creative)" required>
+                <input type="text" id="q${idx}-opt1" placeholder="Option 1" required>
+                <input type="text" id="q${idx}-opt2" placeholder="Option 2" required>
+                <input type="text" id="q${idx}-opt3" placeholder="Option 3" required>
+                <input type="text" id="q${idx}-opt4" placeholder="Option 4" required>
+                <button onclick="removeQuestion(${idx})" class="btn-danger">Remove</button>
+            `;
+            container.appendChild(div);
+        }
+
+        function removeQuestion(idx) {
+            questions.splice(idx, 1);
+            renderQuestions();
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-list');
+            container.innerHTML = '';
+            questions.forEach((_, idx) => addQuestion());
+        }
+
+        async function saveAssessment() {
+            const title = document.getElementById('a-title').value;
+            const description = document.getElementById('a-description').value;
+            
+            const qs = questions.map((_, idx) => ({
+                text: document.getElementById(`q${idx}-text`).value,
+                category: document.getElementById(`q${idx}-category`).value,
+                options: [
+                    document.getElementById(`q${idx}-opt1`).value,
+                    document.getElementById(`q${idx}-opt2`).value,
+                    document.getElementById(`q${idx}-opt3`).value,
+                    document.getElementById(`q${idx}-opt4`).value
+                ]
+            }));
+
+            const data = { title, description, questions: qs };
+            const url = editingAssessment ? `${API}/admin/assessment/${editingAssessment}` : `${API}/admin/assessment`;
+            const method = editingAssessment ? 'PUT' : 'POST';
+
+            await fetch(url, {
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            cancelForm();
+            loadData();
+        }
+
+        function cancelForm() {
+            document.getElementById('assessment-form').style.display = 'none';
+        }
+
+        function editAssessment(id) {
+            editingAssessment = id;
+            const a = assessments.find(x => x.id === id);
+            document.getElementById('form-title').textContent = 'Edit Assessment';
+            document.getElementById('a-title').value = a.title;
+            document.getElementById('a-description').value = a.description;
+            questions = a.questions;
+            renderQuestions();
+            questions.forEach((q, idx) => {
+                document.getElementById(`q${idx}-text`).value = q.text;
+                document.getElementById(`q${idx}-category`).value = q.category;
+                q.options.forEach((opt, i) => {
+                    document.getElementById(`q${idx}-opt${i + 1}`).value = opt;
+                });
+            });
+            document.getElementById('assessment-form').style.display = 'block';
+        }
+
+        async function deleteAssessment(id) {
+            if (!confirm('Delete this assessment?')) return;
+            await fetch(`${API}/admin/assessment/${id}`, { method: 'DELETE' });
+            loadData();
+        }
+
+        function displayCareers() {
+            fetch(`${API}/careers`).then(r => r.json()).then(data => {
+                careers = data;
+                const list = document.getElementById('careers-list');
+                list.innerHTML = careers.map(c => `
+                    <div class="card">
+                        <h3>${c.title}</h3>
+                        <p>${c.description}</p>
+                        <p><strong>Categories:</strong> ${c.categories.join(', ')}</p>
+                        <p><strong>Skills:</strong> ${c.skills.join(', ')}</p>
+                        <button onclick="editCareer('${c.id}')" class="btn-secondary">Edit</button>
+                        <button onclick="deleteCareer('${c.id}')" class="btn-danger">Delete</button>
+                    </div>
+                `).join('') || '<p>No careers yet</p>';
+            });
+        }
+
+        function showCareerForm() {
+            editingCareer = null;
+            document.getElementById('career-form-title').textContent = 'Add New Career';
+            document.getElementById('c-title').value = '';
+            document.getElementById('c-description').value = '';
+            document.getElementById('c-categories').value = '';
+            document.getElementById('c-skills').value = '';
+            document.getElementById('c-education').value = '';
+            document.getElementById('career-form').style.display = 'block';
+        }
+
+        async function saveCareer() {
+            const data = {
+                title: document.getElementById('c-title').value,
+                description: document.getElementById('c-description').value,
+                categories: document.getElementById('c-categories').value.split(',').map(s => s.trim()),
+                skills: document.getElementById('c-skills').value.split(',').map(s => s.trim()),
+                education: document.getElementById('c-education').value
+            };
+
+            const url = editingCareer ? `${API}/admin/career/${editingCareer}` : `${API}/admin/career`;
+            const method = editingCareer ? 'PUT' : 'POST';
+
+            await fetch(url, {
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            cancelCareerForm();
+            displayCareers();
+        }
+
+        function cancelCareerForm() {
+            document.getElementById('career-form').style.display = 'none';
+        }
+
+        function editCareer(id) {
+            editingCareer = id;
+            const c = careers.find(x => x.id === id);
+            document.getElementById('career-form-title').textContent = 'Edit Career';
+            document.getElementById('c-title').value = c.title;
+            document.getElementById('c-description').value = c.description;
+            document.getElementById('c-categories').value = c.categories.join(', ');
+            document.getElementById('c-skills').value = c.skills.join(', ');
+            document.getElementById('c-education').value = c.education;
+            document.getElementById('career-form').style.display = 'block';
+        }
+
+        async function deleteCareer(id) {
+            if (!confirm('Delete this career?')) return;
+            await fetch(`${API}/admin/career/${id}`, { method: 'DELETE' });
+            displayCareers();
+        }
+
+        loadData();
+    </script>
+</body>
+</html>

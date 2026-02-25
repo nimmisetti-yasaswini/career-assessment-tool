@@ -1,0 +1,91 @@
+[
+  {
+    "id": "1",
+    "title": "Personality & Interest Assessment",
+    "description": "Discover your personality traits and career interests",
+    "questions": [
+      {
+        "text": "I enjoy solving complex problems and puzzles",
+        "category": "Analytical",
+        "options": ["Strongly Disagree", "Disagree", "Agree", "Strongly Agree"]
+      },
+      {
+        "text": "I prefer working with creative ideas and designs",
+        "category": "Creative",
+        "options": ["Strongly Disagree", "Disagree", "Agree", "Strongly Agree"]
+      },
+      {
+        "text": "I like helping and teaching others",
+        "category": "Social",
+        "options": ["Strongly Disagree", "Disagree", "Agree", "Strongly Agree"]
+      },
+      {
+        "text": "I enjoy working with numbers and data",
+        "category": "Analytical",
+        "options": ["Strongly Disagree", "Disagree", "Agree", "Strongly Agree"]
+      },
+      {
+        "text": "I am good at organizing and planning events",
+        "category": "Organizational",
+        "options": ["Strongly Disagree", "Disagree", "Agree", "Strongly Agree"]
+      },
+      {
+        "text": "I enjoy building or fixing things",
+        "category": "Technical",
+        "options": ["Strongly Disagree", "Disagree", "Agree", "Strongly Agree"]
+      },
+      {
+        "text": "I like expressing myself through art or writing",
+        "category": "Creative",
+        "options": ["Strongly Disagree", "Disagree", "Agree", "Strongly Agree"]
+      },
+      {
+        "text": "I prefer working in teams rather than alone",
+        "category": "Social",
+        "options": ["Strongly Disagree", "Disagree", "Agree", "Strongly Agree"]
+      },
+      {
+        "text": "I enjoy researching and learning new things",
+        "category": "Analytical",
+        "options": ["Strongly Disagree", "Disagree", "Agree", "Strongly Agree"]
+      },
+      {
+        "text": "I am comfortable with technology and computers",
+        "category": "Technical",
+        "options": ["Strongly Disagree", "Disagree", "Agree", "Strongly Agree"]
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "title": "Skills & Aptitude Test",
+    "description": "Evaluate your core skills and natural abilities",
+    "questions": [
+      {
+        "text": "I can easily understand technical documentation",
+        "category": "Technical",
+        "options": ["Not at all", "Somewhat", "Mostly", "Very much"]
+      },
+      {
+        "text": "I am good at public speaking and presentations",
+        "category": "Social",
+        "options": ["Not at all", "Somewhat", "Mostly", "Very much"]
+      },
+      {
+        "text": "I can manage multiple tasks efficiently",
+        "category": "Organizational",
+        "options": ["Not at all", "Somewhat", "Mostly", "Very much"]
+      },
+      {
+        "text": "I have strong attention to detail",
+        "category": "Analytical",
+        "options": ["Not at all", "Somewhat", "Mostly", "Very much"]
+      },
+      {
+        "text": "I can think of innovative solutions",
+        "category": "Creative",
+        "options": ["Not at all", "Somewhat", "Mostly", "Very much"]
+      }
+    ]
+  }
+]

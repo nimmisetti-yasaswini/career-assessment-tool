@@ -1,0 +1,82 @@
+[
+  {
+    "id": "1",
+    "title": "Software Developer",
+    "description": "Design, develop, and maintain software applications and systems",
+    "categories": ["Technical", "Analytical"],
+    "skills": ["Programming", "Problem Solving", "Logic", "Debugging"],
+    "education": "Bachelor's degree in Computer Science or related field"
+  },
+  {
+    "id": "2",
+    "title": "Graphic Designer",
+    "description": "Create visual concepts and designs for various media",
+    "categories": ["Creative", "Technical"],
+    "skills": ["Design Software", "Creativity", "Visual Communication", "Typography"],
+    "education": "Bachelor's degree in Graphic Design or Fine Arts"
+  },
+  {
+    "id": "3",
+    "title": "Teacher",
+    "description": "Educate and mentor students in academic subjects",
+    "categories": ["Social", "Organizational"],
+    "skills": ["Communication", "Patience", "Leadership", "Subject Expertise"],
+    "education": "Bachelor's degree in Education or subject area with teaching certification"
+  },
+  {
+    "id": "4",
+    "title": "Data Analyst",
+    "description": "Analyze data to help organizations make informed decisions",
+    "categories": ["Analytical", "Technical"],
+    "skills": ["Statistics", "Data Visualization", "SQL", "Critical Thinking"],
+    "education": "Bachelor's degree in Statistics, Mathematics, or Computer Science"
+  },
+  {
+    "id": "5",
+    "title": "Marketing Manager",
+    "description": "Plan and execute marketing strategies to promote products or services",
+    "categories": ["Creative", "Social", "Organizational"],
+    "skills": ["Marketing Strategy", "Communication", "Analytics", "Leadership"],
+    "education": "Bachelor's degree in Marketing, Business, or Communications"
+  },
+  {
+    "id": "6",
+    "title": "Mechanical Engineer",
+    "description": "Design and develop mechanical systems and devices",
+    "categories": ["Technical", "Analytical"],
+    "skills": ["CAD Software", "Physics", "Problem Solving", "Project Management"],
+    "education": "Bachelor's degree in Mechanical Engineering"
+  },
+  {
+    "id": "7",
+    "title": "Content Writer",
+    "description": "Create engaging written content for various platforms",
+    "categories": ["Creative", "Social"],
+    "skills": ["Writing", "Research", "SEO", "Storytelling"],
+    "education": "Bachelor's degree in English, Journalism, or Communications"
+  },
+  {
+    "id": "8",
+    "title": "Project Manager",
+    "description": "Plan, execute, and oversee projects to ensure successful completion",
+    "categories": ["Organizational", "Social"],
+    "skills": ["Leadership", "Time Management", "Communication", "Risk Management"],
+    "education": "Bachelor's degree in Business, Management, or related field"
+  },
+  {
+    "id": "9",
+    "title": "UX/UI Designer",
+    "description": "Design user-friendly interfaces and experiences for digital products",
+    "categories": ["Creative", "Technical", "Analytical"],
+    "skills": ["User Research", "Wireframing", "Prototyping", "Design Tools"],
+    "education": "Bachelor's degree in Design, HCI, or related field"
+  },
+  {
+    "id": "10",
+    "title": "Financial Analyst",
+    "description": "Analyze financial data and provide investment recommendations",
+    "categories": ["Analytical", "Organizational"],
+    "skills": ["Financial Modeling", "Excel", "Accounting", "Market Analysis"],
+    "education": "Bachelor's degree in Finance, Accounting, or Economics"
+  }
+]
